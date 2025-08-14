@@ -232,6 +232,8 @@ function mergeRecords(cnpj, apiResults = [], pageContacts = {}) {
 }
 
 // ---------- Express server ----------
+const PORT = process.env.PORT || 5555;
+
 const app = express();
 app.use(bodyParser.json());
 app.use(cors({ origin: "*", methods: ["GET", "POST"], allowedHeaders: ["Content-Type"] }));
@@ -299,7 +301,6 @@ app.post("/upload-cnpjs", upload.single("file"), async (req, res) => {
   }
 });
 
-const PORT = process.env.PORT || 5555;
 app.listen(PORT, async () => {
   console.log(`Local server running at http://localhost:${PORT}`);
 });
